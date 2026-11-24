@@ -28,7 +28,7 @@ export function BrandMark({ className = "", strokeWidth = 8, title }) {
 export function Logo({ compact = false, className = "" }) {
   return (
     <span className={`group inline-flex items-center gap-2 ${className}`}>
-      <BrandMark className="size-7 transition-transform duration-700 ease-[var(--ease-out-3)] group-hover:rotate-90 md:size-8" />
+      <BrandMark className="size-7 transition-transform duration-700 ease-out-3 group-hover:rotate-90 md:size-8" />
       <span className="font-stamp text-[1.45rem] leading-none tracking-tight md:text-[1.7rem]">SCAFFLD</span>
       {!compact && (
         <span className="hidden text-small leading-[1.05] sm:block">

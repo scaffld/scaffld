@@ -6,6 +6,12 @@ import okthaHero from "@/assets/oktha/hero.webp";
 import reigniteHero from "@/assets/redistrict/hero.webp";
 import restaurantHero from "@/assets/restaurant/hero.webp";
 import savannaHero from "@/assets/thesavanna/hero.webp";
+import opalineHero from "@/assets/opaline/hero.webp";
+import ngwarungHero from "@/assets/ngwarung/hero.webp";
+import polykromyHero from "@/assets/polykromy/hero.webp";
+import pawonHero from "@/assets/pawon/hero.webp";
+import imamHero from "@/assets/imam/hero.webp";
+import oririHero from "@/assets/oriri/hero.webp";
 
 const WHATSAPP_NUMBER = "6285123637703";
 export const WHATSAPP_DISPLAY = "+62 851-2363-7703";
@@ -33,7 +39,9 @@ export const projects = [
     type: "Portfolio website",
     place: "Malang",
     image: okthaHero,
-    description: "A personal portfolio for a video editor — editorial type, a calm grid and a works archive that lets the reels speak.",
+    url: "https://okthaviano.netlify.app",
+    description:
+      "A personal portfolio for a video editor — editorial type, a calm grid and a works archive that lets the reels speak.",
   },
   {
     key: "reignite",
@@ -41,15 +49,9 @@ export const projects = [
     type: "Brand & catalog website",
     place: "Malang",
     image: reigniteHero,
-    description: "A streetwear label with a field-manual attitude: oversized type, halftone imagery and a browsable product catalog.",
-  },
-  {
-    key: "restaurant",
-    title: "Restaurant",
-    type: "Restaurant website",
-    place: "East Java",
-    image: restaurantHero,
-    description: "Seasonal plates, long evenings — a dark, appetite-first site with the menu, events and table reservations up front.",
+    url: "https://reignitedistrict.netlify.app",
+    description:
+      "A streetwear label with a field-manual attitude: oversized type, halftone imagery and a browsable product catalog.",
   },
   {
     key: "savanna",
@@ -57,7 +59,69 @@ export const projects = [
     type: "Property website",
     place: "Batu",
     image: savannaHero,
-    description: "Highland villas in Batu, bilingual ID/EN, with villa detail pages and an investment section for buyers.",
+    url: "https://thesavanna.id",
+    description:
+      "Highland villas in Batu, bilingual ID/EN, with villa detail pages and an investment section for buyers.",
+  },
+  {
+    key: "opaline",
+    title: "Opaline",
+    type: "Digital invitation studio",
+    place: "Indonesia",
+    image: opalineHero,
+    url: "https://opaline-official.netlify.app",
+    description:
+      "Digital wedding invitations — soft editorial type, invitation templates, packages and a personalised cover for every guest.",
+  },
+  {
+    key: "ngwarung",
+    title: "NGwarung",
+    type: "Web application",
+    place: "Indonesia",
+    image: ngwarungHero,
+    url: "https://ngwarung.vercel.app",
+    description:
+      "Point-of-sale and stock management for small shops, built to keep ringing up sales when the internet drops.",
+  },
+  {
+    key: "pawon",
+    title: "Pawon Kemepyar",
+    type: "Restaurant website",
+    place: "Java",
+    image: pawonHero,
+    url: "https://pawonkemepyar.netlify.app",
+    description:
+      "A Javanese kitchen with warm, traditional character — full menu with prices, gallery, location and WhatsApp reservations.",
+  },
+  {
+    key: "oriri",
+    title: "Oriri",
+    type: "SaaS platform",
+    place: "Indonesia",
+    image: oririHero,
+    url: "https://oririphotobooth.vercel.app",
+    description:
+      "Photobooth software for event vendors: a branded booth on any laptop, QR downloads for guests and a gallery per event.",
+  },
+  {
+    key: "polykromy",
+    title: "Polykromy",
+    type: "Studio website",
+    place: "Indonesia",
+    image: polykromyHero,
+    url: "https://imamaffandi.github.io/polykromy/",
+    description:
+      "An independent Roblox game studio — pixel type, loud colour and a scroll story that builds a world as you go.",
+  },
+  {
+    key: "imam",
+    title: "Imam Affandi",
+    type: "Portfolio website",
+    place: "Malang",
+    image: imamHero,
+    url: "https://imamaffandi.my.id",
+    description:
+      "A creative developer's portfolio: projects on a painted landscape, browsed as a 3D card carousel.",
   },
 ];
 

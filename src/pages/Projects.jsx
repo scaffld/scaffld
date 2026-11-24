@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { brand, projects, waLink } from "@/constant/site";
+import { brand, projects } from "@/constant/site";
 import { InkLayer } from "@/components/InkLayer";
 import { useSmoothScroll } from "@/components/SmoothScroll";
 import CircularGallery from "@/components/CircularGallery";
@@ -12,8 +12,6 @@ const CREAM = "#f7f2e9";
 const LABEL_FONT = '300 30px "SF UI Display", ui-sans-serif, system-ui, sans-serif';
 // No `description` here: the details row below already shows it, so the opened card stays uncaptioned.
 const ITEMS = projects.map((p) => ({ image: p.image, text: p.title }));
-
-const discuss = (p) => waLink(`Hi SCAFFLD, I saw ${p.title} — I'd like a ${p.type.toLowerCase()} like it.`);
 
 function Carousel({ onUnsupported }) {
   const gallery = useRef(null);
@@ -60,9 +58,11 @@ function Carousel({ onUnsupported }) {
         </p>
         <p className="col-span-12 hidden max-w-md md:col-span-5 md:block">{p.description}</p>
         <p className="col-span-12 md:col-span-4 md:text-right">
-          <a href={discuss(p)} target="_blank" rel="noreferrer" className="link-u inline-block py-1">
-            Build something like this ↗
-          </a>
+          {p.url && (
+            <a href={p.url} target="_blank" rel="noreferrer" className="link-u inline-block py-1">
+              Visit site ↗
+            </a>
+          )}
         </p>
       </div>
 
@@ -99,9 +99,11 @@ function List() {
               {p.type} — {p.place}
             </p>
             <p className="mt-4 max-w-md text-main">{p.description}</p>
-            <a href={discuss(p)} target="_blank" rel="noreferrer" className="link-u mt-4 inline-block text-main">
-              Build something like this ↗
-            </a>
+            {p.url && (
+              <a href={p.url} target="_blank" rel="noreferrer" className="link-u mt-4 inline-block text-main">
+                Visit site ↗
+              </a>
+            )}
           </div>
           <img
             src={p.image}

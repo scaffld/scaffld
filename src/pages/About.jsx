@@ -116,7 +116,7 @@ function ServicesBlock() {
           ({services.length})
         </p>
       </div>
-      <div className="site-x cursor-pointer">
+      <div className="site-x">
         <Accordion items={items} defaultOpen={0} />
       </div>
     </section>
