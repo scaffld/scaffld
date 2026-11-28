@@ -134,8 +134,8 @@ export const nav = [
 
 /** Social profiles. WhatsApp is linked separately through `waLink`. */
 export const social = [
-  { label: "Instagram", href: "https://www.instagram.com/oriri/" },
-  { label: "TikTok", href: "https://www.tiktok.com/@oriri" },
+  { label: "Instagram", href: "https://www.instagram.com/scaffld.labs/" },
+  { label: "TikTok", href: "https://www.tiktok.com/@scaffld.labs" },
 ];
 
 export const home = {
