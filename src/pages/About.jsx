@@ -1,13 +1,11 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { useLocation } from "react-router-dom";
-import { brand, services, packages, included, extras, customNote, process, why, faqs, contact, waLink, WHATSAPP_DISPLAY, social } from "@/constant/site";
+import { brand, projects, services, packages, included, extras, customNote, process, why, faqs, contact, waLink, WHATSAPP_DISPLAY, social } from "@/constant/site";
 import { InkLayer } from "@/components/InkLayer";
 import { Strip } from "@/components/Strip";
 import { Accordion } from "@/components/Accordion";
 import { ArrowLink } from "@/components/ArrowLink";
 import { InquiryForm } from "@/components/InquiryForm";
-import { ServiceIcon } from "@/components/svg/ServiceIcon";
-import { BrandMark } from "@/components/svg/BrandMark";
 import { useSmoothScroll } from "@/components/SmoothScroll";
 import { useReveal } from "@/lib/useReveal";
 import { gsap, useGSAP, ScrollTrigger } from "@/lib/gsap";
@@ -20,6 +18,26 @@ const SECTIONS = [
   { id: "questions", label: "Questions" },
   { id: "contact", label: "Contact" },
 ];
+
+const projectByKey = Object.fromEntries(projects.map((p) => [p.key, p]));
+
+/** Project screenshot (16:9 source) used to illustrate a service or process step. */
+function Shot({ projectKey, className = "", ...rest }) {
+  const p = projectByKey[projectKey];
+  if (!p) return null;
+  return (
+    <img
+      src={p.image}
+      alt={`${p.title} homepage (${p.type})`}
+      width="1920"
+      height="1080"
+      loading="lazy"
+      decoding="async"
+      className={`block w-full bg-dark object-cover object-top ${className}`}
+      {...rest}
+    />
+  );
+}
 
 /** Large statement with the reference's column-4 first-line indent. */
 function Statement({ children, className = "", as: Tag = "p" }) {
@@ -92,12 +110,10 @@ function ServicesBlock() {
             ))}
           </ul>
         </div>
-        <div className="flex items-start gap-4 md:col-span-5 md:justify-end">
-          {[0, 1].map((k) => (
-            <div key={k} className="w-[clamp(7rem,11vw,10rem)] bg-cream p-[clamp(0.6rem,1vw,0.9rem)]">
-              <div className={`grid aspect-square place-items-center ${k ? "bg-primary text-ink" : "bg-dark text-cream"}`}>
-                {k ? <BrandMark className="w-1/2" strokeWidth={7} /> : <ServiceIcon name={s.key} className="w-1/2" strokeWidth={1.6} />}
-              </div>
+        <div className="grid grid-cols-2 items-start gap-4 md:col-span-5">
+          {s.projects.map((key) => (
+            <div key={key} className="bg-cream p-[clamp(0.4rem,0.8vw,0.75rem)]">
+              <Shot projectKey={key} className="aspect-4/3" />
             </div>
           ))}
         </div>
@@ -201,7 +217,6 @@ function ProcessSlider() {
     () => {
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       gsap.fromTo("[data-slide]", { autoAlpha: 0, x: 24 }, { autoAlpha: 1, x: 0, duration: 0.8, stagger: 0.06, ease: "power3.out" });
-      gsap.fromTo("[data-slide-mark] [data-mark]", { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.2, stagger: 0.2, ease: "power2.inOut" });
     },
     { scope: ref, dependencies: [i] },
   );
@@ -228,8 +243,12 @@ function ProcessSlider() {
       </div>
 
       <div className="col-span-12 grid gap-8 md:col-span-6 md:grid-cols-6 md:gap-4" aria-live="polite">
-        <div className="w-2/3 bg-dark p-[8%] text-primary md:col-span-2 md:w-auto" data-slide="" data-slide-mark="">
-          <BrandMark className="aspect-square w-full" strokeWidth={3} />
+        <div className="w-2/3 self-end bg-dark p-[8%] text-primary md:col-span-2 md:w-auto" data-slide="">
+          <span
+            aria-hidden="true"
+            className="block aspect-square w-full bg-current"
+            style={{ mask: `url(${step.icon}) center / contain no-repeat`, WebkitMask: `url(${step.icon}) center / contain no-repeat` }}
+          />
         </div>
         <div className="flex flex-col justify-end md:col-span-4">
           <p className="text-h1 tabular-nums" data-slide="">

@@ -70,9 +70,7 @@ push is a production release. Commit or push only when asked. The workflow copie
 
 ## Known traps (delete each line once fixed)
 
-- `npm run lint` fails: `restaurantHero` is imported but unused in `src/constant/site.js`.
 - `RECON.md` and `DIFF.md` are the history of the first build. Their colours (`#ED3140`),
   display font (Befafes), `/services` page and test results are out of date. Code wins.
 - Dark text on the red surface fails WCAG AA (`#140f0f` on `#b81d0c` is 2.9:1).
-- Befafes is preloaded and declared but unused; `--font-display` is SF UI Display.
 - The Terms files and `README.md` still describe an F&B, tourism or hospitality focus.

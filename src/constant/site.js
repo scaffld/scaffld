@@ -4,7 +4,6 @@
  */
 import okthaHero from "@/assets/oktha/hero.webp";
 import reigniteHero from "@/assets/redistrict/hero.webp";
-import restaurantHero from "@/assets/restaurant/hero.webp";
 import savannaHero from "@/assets/thesavanna/hero.webp";
 import opalineHero from "@/assets/opaline/hero.webp";
 import ngwarungHero from "@/assets/ngwarung/hero.webp";
@@ -12,6 +11,12 @@ import polykromyHero from "@/assets/polykromy/hero.webp";
 import pawonHero from "@/assets/pawon/hero.webp";
 import imamHero from "@/assets/imam/hero.webp";
 import oririHero from "@/assets/oriri/hero.webp";
+import discoveryIcon from "@/assets/process/discovery.webp";
+import planningIcon from "@/assets/process/planning.webp";
+import designIcon from "@/assets/process/design.webp";
+import developmentIcon from "@/assets/process/development.webp";
+import launchIcon from "@/assets/process/launch.webp";
+import supportIcon from "@/assets/process/support.webp";
 
 const WHATSAPP_NUMBER = "6285123637703";
 export const WHATSAPP_DISPLAY = "+62 851-2363-7703";
@@ -145,9 +150,11 @@ export const home = {
     "Some businesses need a simple online presence. Others need a complete digital system. We help you find the right solution and build it properly — online fast, built to sell.",
 };
 
+/** `projects` are keys into `projects`; their screenshots illustrate each service. */
 export const services = [
   {
     key: "web",
+    projects: ["oktha", "savanna"],
     title: "Website Development",
     short: "Websites",
     value:
@@ -164,6 +171,7 @@ export const services = [
   },
   {
     key: "app",
+    projects: ["ngwarung", "oriri"],
     title: "Web Application Development",
     short: "Web apps",
     value:
@@ -179,6 +187,7 @@ export const services = [
   },
   {
     key: "shop",
+    projects: ["pawon", "reignite"],
     title: "E-commerce & Digital Platforms",
     short: "E-commerce",
     value:
@@ -194,6 +203,7 @@ export const services = [
   },
   {
     key: "design",
+    projects: ["opaline", "polykromy"],
     title: "UI/UX & Website Design",
     short: "UI/UX design",
     value:
@@ -209,6 +219,7 @@ export const services = [
   },
   {
     key: "care",
+    projects: ["imam", "oktha"],
     title: "Maintenance & Optimization",
     short: "Maintenance",
     value:
@@ -264,26 +275,36 @@ export const extras = [
 export const customNote =
   "Need something more specific? We also build custom websites and web applications based on your requirements.";
 
+/** `icon` is a transparent line icon, drawn in the current text colour via a CSS mask. */
 export const process = [
   {
     title: "Discovery",
+    icon: discoveryIcon,
     text: "Understand the business, goals, audience and requirements.",
   },
   {
     title: "Planning",
+    icon: planningIcon,
     text: "Determine the right structure, features and technology.",
   },
   {
     title: "Design",
+    icon: designIcon,
     text: "Create the interface and establish the visual direction.",
   },
   {
     title: "Development",
+    icon: developmentIcon,
     text: "Build the website and integrate the required functionality.",
   },
-  { title: "Launch", text: "Deploy, test, optimise and deliver the website." },
+  {
+    title: "Launch",
+    icon: launchIcon,
+    text: "Deploy, test, optimise and deliver the website.",
+  },
   {
     title: "Support",
+    icon: supportIcon,
     text: "Maintenance and assistance whenever you need it.",
   },
 ];

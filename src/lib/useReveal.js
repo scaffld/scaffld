@@ -8,7 +8,7 @@ gsap.registerPlugin(SplitText);
  * needs no layout reads, unlike one ScrollTrigger per element (long pages
  * spent ~1s in style/layout recalculating dozens of triggers).
  */
-export function onFirstView(elements, fn, rootMargin = "0px 0px -8% 0px") {
+function onFirstView(elements, fn, rootMargin = "0px 0px -8% 0px") {
   const io = new IntersectionObserver(
     (entries) =>
       entries.forEach((e) => {
